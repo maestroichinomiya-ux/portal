@@ -3,340 +3,296 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
 <title>良平堂 メンバーポータル</title>
-<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600&family=Noto+Sans+JP:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&display=swap" rel="stylesheet">
 <style>
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 :root {
-  --gold: #C4A35A; --dark: #2C2420; --cream: #F8F4ED;
-  --bg: #F5F0E8; --surface: #FFFFFF;
-  --border: rgba(44,36,32,0.12); --border-h: rgba(44,36,32,0.25);
-  --text: #1A1410; --text2: #7A6E68; --text3: #A89E98;
-  --serif: 'Shippori Mincho', serif; --sans: 'Noto Sans JP', sans-serif;
-  --r: 10px; --rl: 14px;
+  --paper: #FAFAF7;
+  --white: #FFFFFF;
+  --ink: #17181A;
+  --sub: #5B5E63;
+  --faint: #8C8F94;
+  --line: #DEDDD8;
+  --hover: #F1F0EA;
+  --shu: #B7372A;      /* 朱：判子とフォーカスだけに使う */
+  --font: 'BIZ UDPGothic', 'Hiragino Sans', 'Yu Gothic', sans-serif;
 }
-html, body { min-height: 100vh; font-family: var(--sans); background: var(--bg); color: var(--text); }
-.portal-header { background: var(--dark); padding: 0 32px; height: 60px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 100; }
-.portal-header-left { display: flex; align-items: center; gap: 14px; }
-.portal-logo { width: 34px; height: 34px; border-radius: 50%; background: var(--gold); display: flex; align-items: center; justify-content: center; font-family: var(--serif); font-size: 14px; color: var(--dark); font-weight: 600; flex-shrink: 0; }
-.portal-name { font-family: var(--serif); font-size: 14px; color: var(--cream); font-weight: 500; letter-spacing: 0.05em; }
-.portal-name-sub { font-size: 10px; color: var(--gold); margin-top: 1px; font-weight: 300; letter-spacing: 0.1em; }
-.portal-header-right { display: flex; align-items: center; gap: 16px; }
-.portal-date { font-size: 11px; color: rgba(248,244,237,0.4); font-weight: 300; }
-.logout-btn { font-size: 11px; color: rgba(248,244,237,0.4); background: none; border: 0.5px solid rgba(248,244,237,0.15); border-radius: 6px; padding: 5px 12px; cursor: pointer; font-family: var(--sans); transition: color 0.2s, border-color 0.2s; letter-spacing: 0.05em; }
-.logout-btn:hover { color: rgba(248,244,237,0.7); border-color: rgba(248,244,237,0.3); }
-.portal-body { max-width: 960px; margin: 0 auto; padding: 32px 24px 64px; }
-.section { margin-bottom: 36px; animation: fadeup 0.4s ease both; }
-@keyframes fadeup { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
-.section:nth-child(1){animation-delay:.05s} .section:nth-child(2){animation-delay:.10s}
-.section:nth-child(3){animation-delay:.15s} .section:nth-child(4){animation-delay:.20s}
-.section:nth-child(5){animation-delay:.25s} .section:nth-child(6){animation-delay:.30s}
-.section-head { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
-.section-line { flex: 1; height: 0.5px; background: var(--border); }
-.section-title { font-size: 10px; font-weight: 500; letter-spacing: 0.14em; color: var(--text3); white-space: nowrap; }
-.cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 10px; }
-.card { background: var(--surface); border: 0.5px solid var(--border); border-radius: var(--r); padding: 16px 16px 14px; text-decoration: none; display: block; position: relative; overflow: hidden; transition: border-color 0.15s, box-shadow 0.15s, transform 0.1s; }
-.card:hover { border-color: var(--border-h); box-shadow: 0 2px 16px rgba(44,36,32,0.07); transform: translateY(-1px); }
-.card:active { transform: translateY(0); }
-.card:hover .card-arrow { opacity: 1; transform: translate(1px,-1px); }
-.card-icon { width: 34px; height: 34px; border-radius: 9px; display: flex; align-items: center; justify-content: center; margin-bottom: 12px; flex-shrink: 0; }
-.icon-blue { background: #E6F1FB; } .icon-amber { background: #FAEEDA; } .icon-green { background: #EAF3DE; }
-.icon-pink { background: #FBEAF0; } .icon-purple { background: #EEEDFE; } .icon-red { background: #FCEBEB; }
-.icon-teal { background: #E1F5EE; }
-.card-name { font-size: 13px; font-weight: 500; color: var(--text); line-height: 1.3; margin-bottom: 3px; }
-.card-desc { font-size: 11px; color: var(--text2); line-height: 1.4; }
-.card-arrow { position: absolute; top: 12px; right: 12px; font-size: 12px; color: var(--text3); opacity: 0; transition: opacity 0.15s, transform 0.15s; }
-.badge { display: inline-block; font-size: 9px; font-weight: 500; letter-spacing: 0.06em; padding: 2px 8px; border-radius: 20px; margin-top: 8px; }
-.badge-web { background: #E6F1FB; color: #185FA5; } .badge-int { background: #EAF3DE; color: #3B6D11; }
-.badge-ext { background: #FAEEDA; color: #854F0B; } .badge-sns { background: #FBEAF0; color: #993556; }
-.badge-ec { background: #FCEBEB; color: #A32D2D; } .badge-doc { background: #EEEDFE; color: #534AB7; }
-.info-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
-.info-card { background: var(--surface); border: 0.5px solid var(--border); border-radius: var(--r); padding: 12px 14px; }
-.info-label { font-size: 10px; color: var(--text3); margin-bottom: 5px; letter-spacing: 0.08em; }
-.info-value { font-size: 13px; color: var(--text); font-weight: 500; word-break: break-all; line-height: 1.4; }
-.info-value a { color: #185FA5; text-decoration: none; }
-.portal-footer { background: var(--dark); padding: 14px 32px; display: flex; align-items: center; justify-content: space-between; }
-.footer-left { display: flex; align-items: center; gap: 8px; font-size: 11px; color: rgba(248,244,237,0.35); }
-.footer-dot { width: 5px; height: 5px; border-radius: 50%; background: #3B6D11; flex-shrink: 0; }
-.footer-right { font-size: 11px; color: rgba(248,244,237,0.25); }
-svg.ti { width: 18px; height: 18px; display: block; }
-@media (max-width: 600px) {
-  .portal-header { padding: 0 16px; } .portal-body { padding: 20px 16px 48px; }
-  .cards-grid { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
-  .info-grid { grid-template-columns: 1fr 1fr; } .portal-date { display: none; }
-}
+html { scroll-behavior: smooth; scroll-padding-top: 140px; }
+body { font-family: var(--font); background: var(--paper); color: var(--ink); font-size: 15px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--shu); outline-offset: 2px; }
 
-/* ---- ウェブアプリ一覧 ---- */
-.apps { background: var(--surface); border: 0.5px solid var(--border); border-radius: var(--rl); overflow: hidden; }
-.apps > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 14px; padding: 16px 18px; user-select: none; transition: background 0.15s; }
-.apps > summary::-webkit-details-marker { display: none; }
-.apps > summary:hover { background: #FBF8F2; }
-.apps-icon { width: 34px; height: 34px; border-radius: 9px; background: var(--dark); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-.apps-title { font-size: 14px; font-weight: 500; color: var(--text); }
-.apps-sub { font-size: 11px; color: var(--text2); margin-top: 2px; }
-.apps-count { margin-left: auto; font-size: 11px; color: var(--text3); white-space: nowrap; }
-.apps-chev { width: 22px; height: 22px; border-radius: 50%; border: 0.5px solid var(--border-h); display: flex; align-items: center; justify-content: center; font-size: 10px; color: var(--text2); transition: transform 0.2s; flex-shrink: 0; }
-.apps[open] .apps-chev { transform: rotate(180deg); }
-.apps-body { border-top: 0.5px solid var(--border); padding: 6px 18px 14px; }
-.apps-group { font-size: 10px; letter-spacing: 0.14em; color: var(--gold); font-weight: 500; margin: 14px 0 4px; }
-.app-row { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 0.5px dashed var(--border); }
-.app-row:last-child { border-bottom: none; }
-.app-name { font-size: 13px; font-weight: 500; color: var(--text); }
-.app-note { font-size: 11px; color: var(--text2); margin-top: 2px; }
-.app-links { display: flex; gap: 6px; }
-.app-btn { font-size: 11px; text-decoration: none; padding: 5px 12px; border-radius: 6px; white-space: nowrap; font-family: var(--sans); }
-.app-btn.open { background: var(--dark); color: var(--cream); }
-.app-btn.open:hover { background: #45392F; }
-.app-btn.data { border: 0.5px solid var(--border-h); color: var(--text2); }
-.app-btn.data:hover { color: var(--text); border-color: var(--text2); }
-@media (max-width: 600px) { .app-row { grid-template-columns: 1fr; gap: 6px; } .apps-count { display: none; } }
+/* ヘッダー */
+.top { position: sticky; top: 0; z-index: 10; background: var(--white); border-bottom: 1px solid var(--line); }
+.bar { max-width: 1040px; margin: 0 auto; padding: 12px 20px; display: flex; align-items: center; gap: 12px; }
+.stamp { width: 36px; height: 36px; background: var(--shu); color: #fff; display: grid; place-items: center; font-weight: 700; font-size: 19px; border-radius: 3px; flex-shrink: 0; }
+.brand { font-weight: 700; font-size: 16px; line-height: 1.2; }
+.brand small { display: block; font-weight: 400; font-size: 12px; color: var(--sub); }
+.today { margin-left: auto; font-size: 13px; color: var(--sub); white-space: nowrap; }
+.logout { font: inherit; font-size: 13px; color: var(--sub); background: none; border: 1px solid var(--line); border-radius: 6px; padding: 6px 12px; cursor: pointer; }
+.logout:hover { color: var(--ink); border-color: var(--faint); }
+
+/* 検索と目次 */
+.tools { max-width: 1040px; margin: 0 auto; padding: 0 20px 10px; }
+.search { position: relative; }
+.search input { width: 100%; font: inherit; font-size: 16px; padding: 11px 14px 11px 40px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); color: var(--ink); }
+.search input:focus { outline: none; border-color: var(--ink); background: var(--white); }
+.search svg { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); width: 18px; height: 18px; stroke: var(--faint); }
+.toc { display: flex; gap: 4px 18px; flex-wrap: wrap; margin-top: 10px; font-size: 13px; }
+.toc a { text-decoration: none; color: var(--sub); padding: 2px 0; border-bottom: 2px solid transparent; }
+.toc a:hover { color: var(--ink); border-bottom-color: var(--ink); }
+
+/* 本文 */
+main { max-width: 1040px; margin: 0 auto; padding: 28px 20px 64px; }
+.sec { margin-bottom: 40px; }
+.sec-head { display: flex; align-items: baseline; gap: 10px; padding-bottom: 8px; border-bottom: 2px solid var(--ink); margin-bottom: 4px; }
+.sec-head h2 { font-size: 18px; font-weight: 700; }
+.sec-head .n { font-size: 13px; color: var(--faint); }
+.sec-head .hint { margin-left: auto; font-size: 12px; color: var(--faint); }
+
+/* 業務アプリ（開閉） */
+details.apps > summary { list-style: none; cursor: pointer; }
+details.apps > summary::-webkit-details-marker { display: none; }
+details.apps > summary .toggle { margin-left: auto; font-size: 13px; color: var(--ink); border: 1px solid var(--ink); border-radius: 6px; padding: 4px 12px; background: var(--white); }
+details.apps > summary:hover .toggle { background: var(--ink); color: #fff; }
+details.apps[open] .when-closed, details.apps:not([open]) .when-open { display: none; }
+.closed-note { font-size: 13px; color: var(--sub); padding: 12px 0; }
+details.apps[open] .closed-note { display: none; }
+
+.group { margin-top: 18px; }
+.group h3 { font-size: 13px; font-weight: 700; color: var(--sub); padding: 0 0 4px; }
+
+/* 行 */
+.rows { display: grid; grid-template-columns: 1fr; }
+.rows.two { grid-template-columns: 1fr 1fr; column-gap: 28px; }
+.row { display: flex; align-items: center; gap: 14px; min-height: 60px; padding: 10px 8px; border-bottom: 1px solid var(--line); text-decoration: none; }
+a.row:hover, .row.app:hover { background: var(--hover); }
+.row .txt { flex: 1; min-width: 0; }
+.row .name { font-weight: 700; font-size: 15px; }
+.row .note { font-size: 13px; color: var(--sub); }
+.row .kind { font-size: 12px; color: var(--faint); white-space: nowrap; }
+.row.off { opacity: 0.45; pointer-events: none; }
+.btns { display: flex; gap: 6px; flex-shrink: 0; }
+.btn { font-size: 13px; text-decoration: none; padding: 7px 14px; border-radius: 6px; white-space: nowrap; border: 1px solid var(--ink); }
+.btn.open { background: var(--ink); color: #fff; }
+.btn.open:hover { background: #3A3C40; border-color: #3A3C40; }
+.btn.data { background: var(--white); color: var(--ink); border-color: var(--line); }
+.btn.data:hover { border-color: var(--ink); }
+.btn.ph { visibility: hidden; }
+.empty { display: none; padding: 40px 0; text-align: center; color: var(--sub); }
+
+/* 基本情報 */
+.info { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 28px; }
+.info div { padding: 12px 8px; border-bottom: 1px solid var(--line); }
+.info dt { font-size: 12px; color: var(--faint); }
+.info dd { font-weight: 700; word-break: break-all; }
+.info a { color: #1D4E9E; }
+
+footer { border-top: 1px solid var(--line); background: var(--white); }
+footer p { max-width: 1040px; margin: 0 auto; padding: 14px 20px; font-size: 12px; color: var(--faint); display: flex; justify-content: space-between; }
+
+@media (max-width: 760px) {
+  .rows.two { grid-template-columns: 1fr; }
+  .today { display: none; }
+  .logout { margin-left: auto; }
+  .info { grid-template-columns: 1fr; }
+  .row { gap: 10px; }
+  .btn { padding: 8px 12px; }
+  html { scroll-padding-top: 150px; }
+  .toc { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; white-space: nowrap; }
+  .toc::-webkit-scrollbar { display: none; }
+}
 </style>
 </head>
 <body>
 
-<header class="portal-header">
-  <div class="portal-header-left">
-    <div class="portal-logo">良</div>
-    <div>
-      <div class="portal-name">恵那栗工房 良平堂</div>
-      <div class="portal-name-sub">MEMBER PORTAL</div>
-    </div>
+<div class="top">
+  <div class="bar">
+    <div class="stamp" aria-hidden="true">良</div>
+    <div class="brand">恵那栗工房 良平堂<small>メンバーポータル</small></div>
+    <div class="today" id="today"></div>
+    <button class="logout" id="logout">ログアウト</button>
   </div>
-  <div class="portal-header-right">
-    <div class="portal-date" id="portal-date"></div>
-    <button class="logout-btn" id="logout-btn">ログアウト</button>
+  <div class="tools">
+    <label class="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+      <input type="search" id="q" placeholder="アプリ・資料を探す（例：在庫、予約、楽天）" autocomplete="off" aria-label="アプリ・資料を探す">
+    </label>
+    <nav class="toc" id="toc"></nav>
   </div>
-</header>
+</div>
 
-<main class="portal-body">
+<main id="main"></main>
+<p class="empty" id="empty">見つかりませんでした。別のことばで探してください。</p>
 
-  <div class="section">
-    <div class="section-head"><span class="section-title">公開サイト</span><div class="section-line"></div></div>
-    <div class="cards-grid">
-      <a class="card" href="https://ryouheidou.jp" target="_blank" rel="noopener">
-        <div class="card-icon icon-blue"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="#185FA5" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg></div>
-        <div class="card-name">コーポレートサイト</div><div class="card-desc">ryouheidou.jp</div>
-        <div><span class="badge badge-web">公開</span></div><div class="card-arrow">↗</div>
-      </a>
-      <a class="card" href="https://cafe.ryouheidou.jp" target="_blank" rel="noopener">
-        <div class="card-icon icon-amber"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="#854F0B" stroke-width="1.5"><path d="M17 8h1a4 4 0 0 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/></svg></div>
-        <div class="card-name">カフェLP</div><div class="card-desc">cafe.ryouheidou.jp</div>
-        <div><span class="badge badge-web">公開</span></div><div class="card-arrow">↗</div>
-      </a>
-      <a class="card" href="https://script.google.com/macros/s/AKfycbypAi58o--uT9BJXXn8NFRNLaQB5axfCiJ2AxO2y0USccwTaSa1Prtu-Fxc0qL7_p8p/exec" target="_blank" rel="noopener">
-        <div class="card-icon icon-green"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="#3B6D11" stroke-width="1.5"><path d="M12 2a9 9 0 0 1 9 9c0 4.17-2.84 7.67-6.73 8.66L12 22l-2.27-2.34C5.84 18.67 3 15.17 3 11a9 9 0 0 1 9-9z"/><circle cx="12" cy="11" r="3"/></svg></div>
-        <div class="card-name">栗拾い予約</div><div class="card-desc">一般公開フォーム</div>
-        <div><span class="badge badge-web">公開</span></div><div class="card-arrow">↗</div>
-      </a>
-      <a class="card" href="https://script.google.com/macros/s/AKfycbwlprlSFsRAHwTKt062-3QkjbV784SWgtLksDzzDLz1WTyaWIC1it1Tj9q7BYOTQoHm/exec" target="_blank" rel="noopener">
-        <div class="card-icon icon-amber"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="#854F0B" stroke-width="1.5"><path d="M12 2a9 9 0 0 1 9 9c0 4.17-2.84 7.67-6.73 8.66L12 22l-2.27-2.34C5.84 18.67 3 15.17 3 11a9 9 0 0 1 9-9z"/><circle cx="12" cy="11" r="3"/></svg></div>
-        <div class="card-name">栗きんとん絞り体験予約</div><div class="card-desc">一般公開フォーム</div>
-        <div><span class="badge badge-web">公開</span></div><div class="card-arrow">↗</div>
-      </a>
-    </div>
-  </div>
-
-  <div class="section">
-    <div class="section-head"><span class="section-title">ウェブアプリ一覧</span><div class="section-line"></div></div>
-    <details class="apps">
-      <summary>
-        <div class="apps-icon"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="#C4A35A" stroke-width="1.5"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></div>
-        <div><div class="apps-title">ウェブアプリ一覧</div><div class="apps-sub">良平堂で使っている業務アプリをまとめて開けます</div></div>
-        <span class="apps-count">16件</span>
-        <span class="apps-chev">▼</span>
-      </summary>
-      <div class="apps-body">
-        <div class="apps-group">計画・スケジュール</div>
-        <div class="app-row"><div><div class="app-name">月間計画ボード</div><div class="app-note">全社の月間計画・3か月先読み</div></div><div class="app-links"><a class="app-btn open" href="https://script.google.com/macros/s/AKfycbxANpW_EVCWJVCmx7WtQDe9LaDlhNzTSUwiTkaJ2g0WgQWpuGnoC5laZleuULRsntohbw/exec" target="_blank" rel="noopener">開く</a><a class="app-btn data" href="https://docs.google.com/spreadsheets/d/1HodgOAB2E3ZCy2aloUQBG94Yg06meLPgU_fbxFh898E/edit" target="_blank" rel="noopener">データ</a></div></div>
-        <div class="app-row"><div><div class="app-name">出荷先読みボード</div><div class="app-note">外商・商社・催事・ECの1〜2か月先の出荷予定</div></div><div class="app-links"><a class="app-btn open" href="https://script.google.com/macros/s/AKfycbwNtNcorZaEJ0QzFPtxa5ZgaurnGMU_HiWIMOCAIfgTc0g1iUfIFn2vvl84LepMP-E53A/exec" target="_blank" rel="noopener">開く</a><a class="app-btn data" href="https://docs.google.com/spreadsheets/d/1SZCEIDa3mchOlEggbuoQCI5vQrk4XHMH-QUkryQ4BSE/edit" target="_blank" rel="noopener">データ</a></div></div>
-        <div class="app-row"><div><div class="app-name">催事スケジュール</div><div class="app-note">催事の日程・シフト管理</div></div><div class="app-links"><a class="app-btn open" href="https://maestroichinomiya-ux.github.io/event/" target="_blank" rel="noopener">開く</a></div></div>
-        <div class="apps-group">催事</div>
-        <div class="app-row"><div><div class="app-name">催事 朝の速報</div><div class="app-note">前日の催事売上を毎朝共有</div></div><div class="app-links"><a class="app-btn open" href="https://script.google.com/macros/s/AKfycbxZLdsOBRYK224GxBkyGaAt_t-N70_0dM2tAV8NcVGRHm4Rm3EXCA-LGhZRAWga0g4E/exec" target="_blank" rel="noopener">開く</a><a class="app-btn data" href="https://drive.google.com/drive/folders/1JnQwKE4imY164OeexsFC-HD5zIWqxcNc" target="_blank" rel="noopener">データ</a></div></div>
-        <div class="app-row"><div><div class="app-name">催事発注管理</div><div class="app-note">売場からの発注フォームと発注一覧</div></div><div class="app-links"><a class="app-btn open" href="https://script.google.com/macros/s/AKfycbyP8JfKmTR6xIWs4gl69JNFs5mb1fYaqTm610Vayp2M7hMQcxQB--CZgTLDtpqRKBbBWg/exec" target="_blank" rel="noopener">開く</a><a class="app-btn data" href="https://docs.google.com/spreadsheets/d/1Gw5oLC1Dtjz3Pzq-tRlwdXLz_anDfNMcgNyT8WxRuyY/edit" target="_blank" rel="noopener">データ</a></div></div>
-        <div class="app-row"><div><div class="app-name">催事・在庫シミュレーター</div><div class="app-note">催事・外商・ECから1か月の商品別在庫を予測</div></div><div class="app-links"><a class="app-btn open" href="https://script.google.com/macros/s/AKfycbyoRXaFTUnGMlscQb5UNlJOXNoV09dq1mad1sdcYRrHrtc3riWI-FNHx5VUFV8WWgGJqw/exec" target="_blank" rel="noopener">開く</a></div></div>
-        <div class="apps-group">在庫・出庫</div>
-        <div class="app-row"><div><div class="app-name">栗一粒フィナンシェ管理</div><div class="app-note">売り場別の販売・出荷・バラ在庫</div></div><div class="app-links"><a class="app-btn open" href="https://script.google.com/macros/s/AKfycbx2j3XzjhZ8WRYa0fq0-DbtV-TdHgsSRCWko3PHkewzVFyOi9wqzmAuDKg47GOmFi1EVg/exec" target="_blank" rel="noopener">開く</a><a class="app-btn data" href="https://docs.google.com/spreadsheets/d/1q0UoJUAuOw7s1zMEvAN_aw1q0umniTqMUXX05yG9t1E/edit" target="_blank" rel="noopener">データ</a></div></div>
-        <div class="app-row"><div><div class="app-name">クッキーサンド出庫管理</div><div class="app-note">KURIAWASEの販売・出荷・在庫</div></div><div class="app-links"><a class="app-btn open" href="https://script.google.com/macros/s/AKfycbwRf19-yHS6ifxB4SvB1UOeuzjpKkkSKxL25KcP-Fm1504VSgXYkALDW6gTfBOl4Ej8/exec" target="_blank" rel="noopener">開く</a><a class="app-btn data" href="https://docs.google.com/spreadsheets/d/1pO9dw2-BvW9vT2MB53kfH1F4qkz9W8BudlCEl77OPAA/edit" target="_blank" rel="noopener">データ</a></div></div>
-        <div class="app-row"><div><div class="app-name">QVC取り込み</div><div class="app-note">QVCの注文明細を取り込み、出荷伝票へ転記</div></div><div class="app-links"><a class="app-btn open" href="https://docs.google.com/spreadsheets/d/1pwadMPxegMygOLO1NNigKt6pHeyUIPmpnyPtSKDDlE8/edit?gid=1187882146#gid=1187882146" target="_blank" rel="noopener">開く</a></div></div>
-        <div class="apps-group">予約</div>
-        <div class="app-row"><div><div class="app-name">栗きんとん絞り体験 予約</div><div class="app-note">予約フォーム（当月＋翌月を受付）</div></div><div class="app-links"><a class="app-btn open" href="https://script.google.com/macros/s/AKfycbwlprlSFsRAHwTKt062-3QkjbV784SWgtLksDzzDLz1WTyaWIC1it1Tj9q7BYOTQoHm/exec" target="_blank" rel="noopener">開く</a><a class="app-btn data" href="https://docs.google.com/spreadsheets/d/1FHTqO59y1THGjtJbEDesUEbnVJz2SS1Ksw0f-8MdEOg/edit" target="_blank" rel="noopener">データ</a></div></div>
-        <div class="app-row"><div><div class="app-name">栗拾い体験 予約</div><div class="app-note">2026年分は受付終了</div></div><div class="app-links"><a class="app-btn open" href="https://script.google.com/macros/s/AKfycbypAi58o--uT9BJXXn8NFRNLaQB5axfCiJ2AxO2y0USccwTaSa1Prtu-Fxc0qL7_p8p/exec" target="_blank" rel="noopener">開く</a><a class="app-btn data" href="https://docs.google.com/spreadsheets/d/10231E545unoP4GOrHeho_Rg4-ge92vzdLXZ3Ktcf4t4/edit" target="_blank" rel="noopener">データ</a></div></div>
-        <div class="app-row"><div><div class="app-name">餅つきイベント 予約</div><div class="app-note">新年餅つき体験会（2027年1月9日・栗カフェ）の予約フォーム</div></div><div class="app-links"><a class="app-btn open" href="https://script.google.com/macros/s/AKfycbzyqYXgUzmKTH-FJDfjtetY8Ak0uJytUVStJO2Q6TDD1f0FXil463OyBPAIdFFm9cU_/exec" target="_blank" rel="noopener">開く</a><a class="app-btn data" href="https://docs.google.com/spreadsheets/d/13uvvAjjIUJKMjjLewhM-otDYJMSqKUeGcijl-UT3M98/edit?gid=2111117782#gid=2111117782" target="_blank" rel="noopener">データ</a></div></div>
-        <div class="apps-group">商品・発注</div>
-        <div class="app-row"><div><div class="app-name">商品価格表</div><div class="app-note">税別・税込・送料込の価格一覧</div></div><div class="app-links"><a class="app-btn open" href="https://maestroichinomiya-ux.github.io/price-list/" target="_blank" rel="noopener">開く</a><a class="app-btn data" href="https://docs.google.com/spreadsheets/d/1OMxtpy0rWAT_2UpFzs0q385g-pss0JQz8GpR9Yjwo14/edit" target="_blank" rel="noopener">データ</a></div></div>
-        <div class="app-row"><div><div class="app-name">レシピ原価管理</div><div class="app-note">原価・栄養成分・表示ラベル（ログイン必須）</div></div><div class="app-links"><a class="app-btn open" href="https://maestroichinomiya-ux.github.io/recipe-cost/" target="_blank" rel="noopener">開く</a></div></div>
-        <div class="app-row"><div><div class="app-name">発注サイト</div><div class="app-note">order.ryouheidou.jp</div></div><div class="app-links"><a class="app-btn open" href="https://order.ryouheidou.jp/" target="_blank" rel="noopener">開く</a></div></div>
-        <div class="apps-group">請求・書類</div>
-        <div class="app-row"><div><div class="app-name">取引先別 請求書・納品書ルール</div><div class="app-note">取引先ごとの必要書類・提出期限・送付先・照合ポイント</div></div><div class="app-links"><a class="app-btn open" href="https://docs.google.com/spreadsheets/d/1pIqjmGun9eGGPv2Bzen6O_UgWrbP2c4m_blVebKO3vA/edit?gid=585097016#gid=585097016" target="_blank" rel="noopener">開く</a></div></div>
-      </div>
-    </details>
-  </div>
-
-  <div class="section">
-    <div class="section-head"><span class="section-title">社内ツール</span><div class="section-line"></div></div>
-    <div class="cards-grid">
-      <a class="card" href="https://order.ryouheidou.jp" target="_blank" rel="noopener">
-        <div class="card-icon icon-green"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="#3B6D11" stroke-width="1.5"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M9 7h6M9 11h6M9 15h4"/></svg></div>
-        <div class="card-name">発注管理表</div><div class="card-desc">order.ryouheidou.jp</div>
-        <div><span class="badge badge-int">社内</span></div><div class="card-arrow">↗</div>
-      </a>
-      <a class="card" href="https://maestroichinomiya-ux.github.io/trading-company-case/" target="_blank" rel="noopener">
-        <div class="card-icon icon-pink"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="#993556" stroke-width="1.5"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></div>
-        <div class="card-name">外商案件管理</div><div class="card-desc">GitHub Pages</div>
-        <div><span class="badge badge-int">社内</span></div><div class="card-arrow">↗</div>
-      </a>
-      <a class="card" href="https://maestroichinomiya-ux.github.io/task/" target="_blank" rel="noopener">
-        <div class="card-icon icon-purple"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="#534AB7" stroke-width="1.5"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div>
-        <div class="card-name">チームタスク管理</div><div class="card-desc">GitHub Pages</div>
-        <div><span class="badge badge-int">社内</span></div><div class="card-arrow">↗</div>
-      </a>
-      <a class="card" href="https://maestroichinomiya-ux.github.io/event/" target="_blank" rel="noopener">
-        <div class="card-icon icon-teal"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="#0F6E56" stroke-width="1.5"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
-        <div class="card-name">催事スケジュール</div><div class="card-desc">GitHub Pages</div>
-        <div><span class="badge badge-int">社内</span></div><div class="card-arrow">↗</div>
-      </a>
-      <a class="card" href="https://maestroichinomiya-ux.github.io/price-list/" target="_blank" rel="noopener">
-        <div class="card-icon icon-green"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="#3B6D11" stroke-width="1.5"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
-        <div class="card-name">商品価格表</div><div class="card-desc">GitHub Pages</div>
-        <div><span class="badge badge-int">社内</span></div><div class="card-arrow">↗</div>
-      </a>
-      <a class="card" href="https://maestroichinomiya-ux.github.io/recipe-cost/" target="_blank" rel="noopener">
-        <div class="card-icon icon-teal"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="#0F6E56" stroke-width="1.5"><path d="M9 3H5a2 2 0 0 0-2 2v4m6-6h10a2 2 0 0 1 2 2v4M9 3v18m0 0h10a2 2 0 0 0 2-2v-4M9 21H5a2 2 0 0 1-2-2v-4m0 0h18"/></svg></div>
-        <div class="card-name">原価管理</div><div class="card-desc">GitHub Pages</div>
-        <div><span class="badge badge-int">社内</span></div><div class="card-arrow">↗</div>
-      </a>
-      <a class="card" href="https://docs.google.com/spreadsheets/d/1FHTqO59y1THGjtJbEDesUEbnVJz2SS1Ksw0f-8MdEOg/edit?gid=0#gid=0" target="_blank" rel="noopener">
-        <div class="card-icon icon-amber"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="#854F0B" stroke-width="1.5"><path d="M12 2a9 9 0 0 1 9 9c0 4.17-2.84 7.67-6.73 8.66L12 22l-2.27-2.34C5.84 18.67 3 15.17 3 11a9 9 0 0 1 9-9z"/><circle cx="12" cy="11" r="3"/></svg></div>
-        <div class="card-name">栗きんとん絞り予約</div><div class="card-desc">Google スプレッドシート</div>
-        <div><span class="badge badge-int">社内</span></div><div class="card-arrow">↗</div>
-      </a>
-      <a class="card" href="https://docs.google.com/spreadsheets/d/10231E545unoP4GOrHeho_Rg4-ge92vzdLXZ3Ktcf4t4/edit?gid=684577540#gid=684577540" target="_blank" rel="noopener">
-        <div class="card-icon icon-green"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="#3B6D11" stroke-width="1.5"><path d="M12 2a9 9 0 0 1 9 9c0 4.17-2.84 7.67-6.73 8.66L12 22l-2.27-2.34C5.84 18.67 3 15.17 3 11a9 9 0 0 1 9-9z"/><circle cx="12" cy="11" r="3"/></svg></div>
-        <div class="card-name">栗拾い予約</div><div class="card-desc">Google スプレッドシート</div>
-        <div><span class="badge badge-int">社内</span></div><div class="card-arrow">↗</div>
-      </a>
-      <a class="card" href="https://docs.google.com/spreadsheets/d/1Gw5oLC1Dtjz3Pzq-tRlwdXLz_anDfNMcgNyT8WxRuyY/edit?gid=1632263497#gid=1632263497" target="_blank" rel="noopener">
-        <div class="card-icon icon-amber"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="#854F0B" stroke-width="1.5"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M9 7h6M9 11h6M9 15h4"/><circle cx="16" cy="17" r="3"/><path d="M16 15.5v1.5l1 1"/></svg></div>
-        <div class="card-name">催事発注管理</div><div class="card-desc">Google スプレッドシート</div>
-        <div><span class="badge badge-int">社内</span></div><div class="card-arrow">↗</div>
-      </a>
-      <a class="card" style="opacity:0.5;pointer-events:none;">
-        <div class="card-icon icon-gray" style="background:#F1EFE8;"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="#A89E98" stroke-width="1.5"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
-        <div class="card-name" style="color:#A89E98;">観光会社予約</div><div class="card-desc">準備中</div>
-        <div><span class="badge" style="background:#F1EFE8;color:#A89E98;">準備中</span></div>
-      </a>
-    </div>
-  </div>
-
-  <div class="section">
-    <div class="section-head"><span class="section-title">資料・データ</span><div class="section-line"></div></div>
-    <div class="cards-grid">
-      <a class="card" href="https://docs.google.com/spreadsheets/d/1HMAl2GqxLMk0vWV1zfAC5fwKiA-hIONx/edit?gid=477780630#gid=477780630" target="_blank" rel="noopener">
-        <div class="card-icon icon-green"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="#3B6D11" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/></svg></div>
-        <div class="card-name">メイホウ在庫</div><div class="card-desc">Google スプレッドシート</div>
-        <div><span class="badge badge-doc">資料</span></div><div class="card-arrow">↗</div>
-      </a>
-      <a class="card" href="https://drive.google.com/drive/folders/1-dzWjcwDSZLPoWtfkev0IegllI-a3F1w" target="_blank" rel="noopener">
-        <div class="card-icon icon-amber"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="#854F0B" stroke-width="1.5"><path d="m22 12-4.5 7.5H6.5L2 12l4.5-7.5h11L22 12z"/><polyline points="2 12 22 12"/><line x1="12" y1="4.5" x2="12" y2="19.5"/></svg></div>
-        <div class="card-name">催事売上情報</div><div class="card-desc">Google ドライブ</div>
-        <div><span class="badge badge-doc">資料</span></div><div class="card-arrow">↗</div>
-      </a>
-      <a class="card" href="https://docs.google.com/spreadsheets/d/13Gv-282zzO8aIpl7p4TRhK9RfDJ1BkfYgWr-yA5f9rc/edit?gid=0#gid=0" target="_blank" rel="noopener">
-        <div class="card-icon icon-purple"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="#534AB7" stroke-width="1.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
-        <div class="card-name">業務分担表</div><div class="card-desc">Google スプレッドシート</div>
-        <div><span class="badge badge-doc">資料</span></div><div class="card-arrow">↗</div>
-      </a>
-      <a class="card" href="https://docs.google.com/spreadsheets/d/1HodgOAB2E3ZCy2aloUQBG94Yg06meLPgU_fbxFh898E/edit?gid=124950725#gid=124950725" target="_blank" rel="noopener">
-        <div class="card-icon icon-amber"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="#854F0B" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/><path d="M15 3v6"/></svg></div>
-        <div class="card-name">年間生産計画</div><div class="card-desc">Google スプレッドシート</div>
-        <div><span class="badge badge-doc">資料</span></div><div class="card-arrow">↗</div>
-      </a>
-      <a class="card" href="https://drive.google.com/drive/folders/1-_fGFPkLQfUtdWyq8xgZhhefQIxImotr" target="_blank" rel="noopener">
-        <div class="card-icon icon-pink"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="#993556" stroke-width="1.5"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg></div>
-        <div class="card-name">売上拡大資料</div><div class="card-desc">Google ドライブ</div>
-        <div><span class="badge badge-doc">資料</span></div><div class="card-arrow">↗</div>
-      </a>
-    </div>
-  </div>
-
-  <div class="section">
-    <div class="section-head"><span class="section-title">ECサイト管理</span><div class="section-line"></div></div>
-    <div class="cards-grid">
-      <a class="card" href="https://admin.ocnk.net/admin/login.php" target="_blank" rel="noopener">
-        <div class="card-icon icon-amber"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="#854F0B" stroke-width="1.5"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg></div>
-        <div class="card-name">公式ECサイト</div><div class="card-desc">おちゃのこネット管理</div>
-        <div><span class="badge badge-ec">EC</span></div><div class="card-arrow">↗</div>
-      </a>
-      <a class="card" href="https://glogin.rms.rakuten.co.jp/?sp_id=1" target="_blank" rel="noopener">
-        <div class="card-icon icon-red"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="#A32D2D" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 12h5a2 2 0 0 0 0-4H8v8"/><line x1="13" y1="12" x2="16" y2="16"/></svg></div>
-        <div class="card-name">楽天市場 RMS</div><div class="card-desc">店舗管理システム</div>
-        <div><span class="badge badge-ec">EC</span></div><div class="card-arrow">↗</div>
-      </a>
-      <a class="card" href="https://sellercentral-japan.amazon.com/ap/signin?openid.pape.preferred_auth_policies=Policy15&openid.pape.max_auth_age=300&openid.return_to=https%3A%2F%2Fsellercentral-japan.amazon.com%2Fgp%2Fhomepage.html&openid.identity=http%3A%2F%2Fspecs.openid.net%2Fauth%2F2.0%2Fidentifier_select&openid.assoc_handle=sc_jp_amazon_com_v2&openid.mode=checkid_setup&language=ja_JP&openid.claimed_id=http%3A%2F%2Fspecs.openid.net%2Fauth%2F2.0%2Fidentifier_select&openid.ns=http%3A%2F%2Fspecs.openid.net%2Fauth%2F2.0" target="_blank" rel="noopener">
-        <div class="card-icon icon-amber"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="#854F0B" stroke-width="1.5"><path d="M4 17c3.3 1.7 9.3 2.3 14-.5M16.5 18.5c.8-.3 2-.8 2.5-1.5"/><path d="M8 12V7a4 4 0 0 1 8 0v5"/><rect x="4" y="12" width="16" height="6" rx="2"/></svg></div>
-        <div class="card-name">Amazon セラーセントラル</div><div class="card-desc">出品・注文管理</div>
-        <div><span class="badge badge-ec">EC</span></div><div class="card-arrow">↗</div>
-      </a>
-    </div>
-  </div>
-
-  <div class="section">
-    <div class="section-head"><span class="section-title">外部サービス</span><div class="section-line"></div></div>
-    <div class="cards-grid">
-      <a class="card" href="https://www.instagram.com/" target="_blank" rel="noopener">
-        <div class="card-icon icon-pink"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="#993556" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="#993556"/></svg></div>
-        <div class="card-name">Instagram</div><div class="card-desc">公式アカウント管理</div>
-        <div><span class="badge badge-sns">SNS</span></div><div class="card-arrow">↗</div>
-      </a>
-      <a class="card" href="https://business.google.com/" target="_blank" rel="noopener">
-        <div class="card-icon icon-blue"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="#185FA5" stroke-width="1.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
-        <div class="card-name">Google ビジネス</div><div class="card-desc">口コミ・情報管理</div>
-        <div><span class="badge badge-ext">外部</span></div><div class="card-arrow">↗</div>
-      </a>
-      <a class="card" href="https://search.google.com/search-console" target="_blank" rel="noopener">
-        <div class="card-icon icon-green"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="#3B6D11" stroke-width="1.5"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
-        <div class="card-name">Search Console</div><div class="card-desc">SEO・検索パフォーマンス</div>
-        <div><span class="badge badge-ext">外部</span></div><div class="card-arrow">↗</div>
-      </a>
-      <a class="card" href="https://calendar.google.com/calendar/u/0?cid=OTlmOWE5ZWVjNjliYTJmOGFlOTVjZjk5NDE4MDBiMTRiNmMzN2M1NzRhOTg2ZDM5OWI3YTgwYmZlMThmMTc2YUBncm91cC5jYWxlbmRhci5nb29nbGUuY29t" target="_blank" rel="noopener">
-        <div class="card-icon icon-blue"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="#185FA5" stroke-width="1.5"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><path d="M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"/></svg></div>
-        <div class="card-name">カレンダー</div><div class="card-desc">在社・外出スケジュール</div>
-        <div><span class="badge badge-ext">共有</span></div><div class="card-arrow">↗</div>
-      </a>
-    </div>
-  </div>
-
-  <div class="section">
-    <div class="section-head"><span class="section-title">基本情報</span><div class="section-line"></div></div>
-    <div class="info-grid">
-      <div class="info-card"><div class="info-label">TEL</div><div class="info-value"><a href="tel:0573260703">0573-26-0703</a></div></div>
-      <div class="info-card"><div class="info-label">メール</div><div class="info-value" style="font-size:12px"><a href="mailto:info@ryouheido.enat.jp">info@ryouheido.enat.jp</a></div></div>
-      <div class="info-card"><div class="info-label">住所</div><div class="info-value" style="font-size:12px">岐阜県恵那市大井町2714-66</div></div>
-    </div>
-  </div>
-
-</main>
-
-<footer class="portal-footer">
-  <div class="footer-left"><div class="footer-dot"></div><span>メンバー専用 — 社外秘</span></div>
-  <div class="footer-right" id="footer-year"></div>
-</footer>
+<footer><p><span>メンバー専用・社外秘</span><span id="year"></span></p></footer>
 
 <script>
 (function () {
-  if (sessionStorage.getItem('rh_auth') !== '1') {
-    location.replace('login.html');
-    return;
+  if (sessionStorage.getItem('rh_auth') !== '1') { location.replace('login.html'); return; }
+
+  var E = 'https://script.google.com/macros/s/';
+  var S = 'https://docs.google.com/spreadsheets/d/';
+
+  // ===== 業務アプリ一覧（新しいアプリはここに1行追加） =====
+  var APPS = [
+    ['計画・スケジュール', [
+      ['月間計画ボード', '全社の月間計画・3か月先読み', E+'AKfycbxANpW_EVCWJVCmx7WtQDe9LaDlhNzTSUwiTkaJ2g0WgQWpuGnoC5laZleuULRsntohbw/exec', S+'1HodgOAB2E3ZCy2aloUQBG94Yg06meLPgU_fbxFh898E/edit'],
+      ['出荷先読みボード', '外商・商社・催事・ECの1〜2か月先の出荷予定', E+'AKfycbwNtNcorZaEJ0QzFPtxa5ZgaurnGMU_HiWIMOCAIfgTc0g1iUfIFn2vvl84LepMP-E53A/exec', S+'1SZCEIDa3mchOlEggbuoQCI5vQrk4XHMH-QUkryQ4BSE/edit'],
+      ['催事スケジュール', '催事の日程・シフト管理', 'https://maestroichinomiya-ux.github.io/event/']
+    ]],
+    ['催事', [
+      ['催事 朝の速報', '前日の催事売上を毎朝共有', E+'AKfycbxZLdsOBRYK224GxBkyGaAt_t-N70_0dM2tAV8NcVGRHm4Rm3EXCA-LGhZRAWga0g4E/exec', 'https://drive.google.com/drive/folders/1JnQwKE4imY164OeexsFC-HD5zIWqxcNc'],
+      ['催事発注管理', '売場からの発注フォームと発注一覧', E+'AKfycbyP8JfKmTR6xIWs4gl69JNFs5mb1fYaqTm610Vayp2M7hMQcxQB--CZgTLDtpqRKBbBWg/exec', S+'1Gw5oLC1Dtjz3Pzq-tRlwdXLz_anDfNMcgNyT8WxRuyY/edit'],
+      ['催事・在庫シミュレーター', '催事・外商・ECから1か月の商品別在庫を予測', E+'AKfycbyoRXaFTUnGMlscQb5UNlJOXNoV09dq1mad1sdcYRrHrtc3riWI-FNHx5VUFV8WWgGJqw/exec']
+    ]],
+    ['在庫・出庫', [
+      ['在庫帳（棚卸）', '毎週水曜の棚卸と在庫の入力・共有', 'https://script.google.com/a/macros/maestro-inc.co.jp/s/AKfycbw2BacZsxbPnvnEisQj9907zLjF4TsB4bB4V7u-E56kwUW2JlNSraQ982ke7Z2Qhvtk/exec', S+'1ozcleQnGVkWpSFtlbuKva8xGi7fFhR9umwLZZ6FTAJg/edit?gid=1145255260#gid=1145255260'],
+      ['栗一粒フィナンシェ管理', '売り場別の販売・出荷・バラ在庫', E+'AKfycbx2j3XzjhZ8WRYa0fq0-DbtV-TdHgsSRCWko3PHkewzVFyOi9wqzmAuDKg47GOmFi1EVg/exec', S+'1q0UoJUAuOw7s1zMEvAN_aw1q0umniTqMUXX05yG9t1E/edit'],
+      ['クッキーサンド出庫管理', 'KURIAWASEの販売・出荷・在庫', E+'AKfycbwRf19-yHS6ifxB4SvB1UOeuzjpKkkSKxL25KcP-Fm1504VSgXYkALDW6gTfBOl4Ej8/exec', S+'1pO9dw2-BvW9vT2MB53kfH1F4qkz9W8BudlCEl77OPAA/edit'],
+      ['QVC取り込み', 'QVCの注文明細を取り込み、出荷伝票へ転記', S+'1pwadMPxegMygOLO1NNigKt6pHeyUIPmpnyPtSKDDlE8/edit?gid=1187882146#gid=1187882146']
+    ]],
+    ['予約', [
+      ['栗きんとん絞り体験 予約', '予約フォーム（当月＋翌月を受付）', E+'AKfycbwlprlSFsRAHwTKt062-3QkjbV784SWgtLksDzzDLz1WTyaWIC1it1Tj9q7BYOTQoHm/exec', S+'1FHTqO59y1THGjtJbEDesUEbnVJz2SS1Ksw0f-8MdEOg/edit'],
+      ['栗拾い体験 予約', '2026年分は受付終了', E+'AKfycbypAi58o--uT9BJXXn8NFRNLaQB5axfCiJ2AxO2y0USccwTaSa1Prtu-Fxc0qL7_p8p/exec', S+'10231E545unoP4GOrHeho_Rg4-ge92vzdLXZ3Ktcf4t4/edit'],
+      ['餅つきイベント 予約', '新年餅つき体験会（2027年1月9日・栗カフェ）', E+'AKfycbzyqYXgUzmKTH-FJDfjtetY8Ak0uJytUVStJO2Q6TDD1f0FXil463OyBPAIdFFm9cU_/exec', S+'13uvvAjjIUJKMjjLewhM-otDYJMSqKUeGcijl-UT3M98/edit?gid=2111117782#gid=2111117782']
+    ]],
+    ['商品・発注', [
+      ['商品価格表', '税別・税込・送料込の価格一覧', 'https://maestroichinomiya-ux.github.io/price-list/', S+'1OMxtpy0rWAT_2UpFzs0q385g-pss0JQz8GpR9Yjwo14/edit'],
+      ['レシピ原価管理', '原価・栄養成分・表示ラベル（ログイン必須）', 'https://maestroichinomiya-ux.github.io/recipe-cost/'],
+      ['発注サイト', 'order.ryouheidou.jp', 'https://order.ryouheidou.jp/']
+    ]],
+    ['請求・書類', [
+      ['取引先別 請求書・納品書ルール', '取引先ごとの必要書類・提出期限・送付先・照合ポイント', S+'1pIqjmGun9eGGPv2Bzen6O_UgWrbP2c4m_blVebKO3vA/edit?gid=585097016#gid=585097016']
+    ]]
+  ];
+
+  // ===== そのほかのリンク =====
+  var LINKS = [
+    ['tools', '社内ツール', [
+      ['発注管理表', 'order.ryouheidou.jp', 'https://order.ryouheidou.jp'],
+      ['外商案件管理', 'GitHub Pages', 'https://maestroichinomiya-ux.github.io/trading-company-case/'],
+      ['チームタスク管理', 'GitHub Pages', 'https://maestroichinomiya-ux.github.io/task/'],
+      ['催事スケジュール', 'GitHub Pages', 'https://maestroichinomiya-ux.github.io/event/'],
+      ['商品価格表', 'GitHub Pages', 'https://maestroichinomiya-ux.github.io/price-list/'],
+      ['原価管理', 'GitHub Pages', 'https://maestroichinomiya-ux.github.io/recipe-cost/'],
+      ['栗きんとん絞り予約', '予約管理シート', S+'1FHTqO59y1THGjtJbEDesUEbnVJz2SS1Ksw0f-8MdEOg/edit?gid=0#gid=0'],
+      ['栗拾い予約', '予約管理シート', S+'10231E545unoP4GOrHeho_Rg4-ge92vzdLXZ3Ktcf4t4/edit?gid=684577540#gid=684577540'],
+      ['催事発注管理', '発注一覧シート', S+'1Gw5oLC1Dtjz3Pzq-tRlwdXLz_anDfNMcgNyT8WxRuyY/edit?gid=1632263497#gid=1632263497'],
+      ['観光会社予約', '準備中', '']
+    ]],
+    ['docs', '資料・データ', [
+      ['メイホウ在庫', 'Google スプレッドシート', S+'1HMAl2GqxLMk0vWV1zfAC5fwKiA-hIONx/edit?gid=477780630#gid=477780630'],
+      ['催事売上情報', 'Google ドライブ', 'https://drive.google.com/drive/folders/1-dzWjcwDSZLPoWtfkev0IegllI-a3F1w'],
+      ['業務分担表', 'Google スプレッドシート', S+'13Gv-282zzO8aIpl7p4TRhK9RfDJ1BkfYgWr-yA5f9rc/edit?gid=0#gid=0'],
+      ['年間生産計画', 'Google スプレッドシート', S+'1HodgOAB2E3ZCy2aloUQBG94Yg06meLPgU_fbxFh898E/edit?gid=124950725#gid=124950725'],
+      ['売上拡大資料', 'Google ドライブ', 'https://drive.google.com/drive/folders/1-_fGFPkLQfUtdWyq8xgZhhefQIxImotr']
+    ]],
+    ['ec', 'ECサイト管理', [
+      ['公式ECサイト', 'おちゃのこネット管理画面', 'https://admin.ocnk.net/admin/login.php'],
+      ['楽天市場 RMS', '店舗管理システム', 'https://glogin.rms.rakuten.co.jp/?sp_id=1'],
+      ['Amazon セラーセントラル', '出品・注文管理', 'https://sellercentral-japan.amazon.com/home']
+    ]],
+    ['ext', '外部サービス', [
+      ['Instagram', '公式アカウント管理', 'https://www.instagram.com/'],
+      ['Google ビジネス', '口コミ・店舗情報の管理', 'https://business.google.com/'],
+      ['Search Console', 'SEO・検索パフォーマンス', 'https://search.google.com/search-console'],
+      ['カレンダー', '在社・外出スケジュール', 'https://calendar.google.com/calendar/u/0?cid=OTlmOWE5ZWVjNjliYTJmOGFlOTVjZjk5NDE4MDBiMTRiNmMzN2M1NzRhOTg2ZDM5OWI3YTgwYmZlMThmMTc2YUBncm91cC5jYWxlbmRhci5nb29nbGUuY29t']
+    ]],
+    ['public', '公開サイト', [
+      ['コーポレートサイト', 'ryouheidou.jp', 'https://ryouheidou.jp'],
+      ['カフェLP', 'cafe.ryouheidou.jp', 'https://cafe.ryouheidou.jp'],
+      ['栗拾い予約', 'お客様向けフォーム', E+'AKfycbypAi58o--uT9BJXXn8NFRNLaQB5axfCiJ2AxO2y0USccwTaSa1Prtu-Fxc0qL7_p8p/exec'],
+      ['栗きんとん絞り体験予約', 'お客様向けフォーム', E+'AKfycbwlprlSFsRAHwTKt062-3QkjbV784SWgtLksDzzDLz1WTyaWIC1it1Tj9q7BYOTQoHm/exec']
+    ]]
+  ];
+
+  function kind(u) {
+    if (!u) return '';
+    if (u.indexOf('/spreadsheets/') > -1) return 'シート';
+    if (u.indexOf('drive.google.com/drive/folders') > -1) return 'フォルダ';
+    if (u.indexOf('script.google.com') > -1 || u.indexOf('github.io') > -1 || u.indexOf('ryouheidou.jp') > -1) return 'アプリ';
+    return '外部サイト';
   }
-  var now = new Date();
-  var el = document.getElementById('portal-date');
-  if (el) el.textContent = now.toLocaleDateString('ja-JP', { year: 'numeric', month: 'long', day: 'numeric', weekday: 'long' });
-  var fy = document.getElementById('footer-year');
-  if (fy) fy.textContent = now.getFullYear() + ' 恵那栗工房 良平堂';
-  document.getElementById('logout-btn').addEventListener('click', function () {
-    sessionStorage.removeItem('rh_auth');
-    location.href = 'login.html';
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  var A = ' target="_blank" rel="noopener"';
+
+  var total = APPS.reduce(function (n, g) { return n + g[1].length; }, 0);
+  var h = '';
+
+  // 業務アプリ
+  h += '<section class="sec" id="apps"><details class="apps" id="appsBox"><summary class="sec-head"><h2>業務アプリ</h2><span class="n">' + total + '件</span>'
+     + '<span class="toggle"><span class="when-closed">一覧を開く</span><span class="when-open">閉じる</span></span></summary>';
+  h += '<p class="closed-note">' + APPS.map(function (g) { return g[0]; }).join('・') + '</p>';
+  APPS.forEach(function (g) {
+    h += '<div class="group" data-group><h3>' + esc(g[0]) + '</h3><div class="rows">';
+    g[1].forEach(function (a) {
+      h += '<div class="row app" data-q="' + esc((g[0] + a[0] + a[1]).toLowerCase()) + '"><div class="txt"><div class="name">' + esc(a[0]) + '</div><div class="note">' + esc(a[1]) + '</div></div>'
+         + '<div class="btns"><a class="btn open" href="' + esc(a[2]) + '"' + A + '>開く</a>'
+         + (a[3] ? '<a class="btn data" href="' + esc(a[3]) + '"' + A + '>データ</a>' : '<span class="btn ph" aria-hidden="true">データ</span>') + '</div></div>';
+    });
+    h += '</div></div>';
   });
+  h += '</details></section>';
+
+  // そのほか
+  LINKS.forEach(function (sec) {
+    h += '<section class="sec" id="' + sec[0] + '"><div class="sec-head"><h2>' + esc(sec[1]) + '</h2><span class="n">' + sec[2].length + '件</span></div><div class="rows two">';
+    sec[2].forEach(function (l) {
+      var q = ' data-q="' + esc((sec[1] + l[0] + l[1]).toLowerCase()) + '"';
+      if (!l[2]) { h += '<div class="row off"' + q + '><div class="txt"><div class="name">' + esc(l[0]) + '</div><div class="note">' + esc(l[1]) + '</div></div></div>'; return; }
+      h += '<a class="row" href="' + esc(l[2]) + '"' + A + q + '><div class="txt"><div class="name">' + esc(l[0]) + '</div><div class="note">' + esc(l[1]) + '</div></div><span class="kind">' + kind(l[2]) + '</span></a>';
+    });
+    h += '</div></section>';
+  });
+
+  // 基本情報
+  h += '<section class="sec" id="info"><div class="sec-head"><h2>基本情報</h2></div><dl class="info">'
+     + '<div><dt>電話</dt><dd><a href="tel:0573260703">0573-26-0703</a></dd></div>'
+     + '<div><dt>メール</dt><dd><a href="mailto:info@ryouheido.enat.jp">info@ryouheido.enat.jp</a></dd></div>'
+     + '<div><dt>住所</dt><dd>岐阜県恵那市大井町2714-66</dd></div></dl></section>';
+
+  document.getElementById('main').innerHTML = h;
+
+  // 目次
+  var toc = [['apps', '業務アプリ']].concat(LINKS.map(function (s) { return [s[0], s[1]]; })).concat([['info', '基本情報']]);
+  document.getElementById('toc').innerHTML = toc.map(function (t) { return '<a href="#' + t[0] + '">' + t[1] + '</a>'; }).join('');
+
+  // 開閉状態を覚える
+  var box = document.getElementById('appsBox');
+  try { if (localStorage.getItem('rh_apps_open') !== '0') box.open = true; } catch (e) { box.open = true; }
+  box.addEventListener('toggle', function () { try { localStorage.setItem('rh_apps_open', box.open ? '1' : '0'); } catch (e) {} });
+  document.querySelector('.toc a[href="#apps"]').addEventListener('click', function () { box.open = true; });
+
+  // 検索
+  var q = document.getElementById('q');
+  q.addEventListener('input', function () {
+    var v = q.value.trim().toLowerCase();
+    if (v) box.open = true;
+    var any = false;
+    document.querySelectorAll('[data-q]').forEach(function (r) {
+      var hit = !v || r.getAttribute('data-q').indexOf(v) > -1;
+      r.style.display = hit ? '' : 'none';
+      if (hit) any = true;
+    });
+    document.querySelectorAll('[data-group]').forEach(function (g) {
+      g.style.display = g.querySelector('[data-q]:not([style*="none"])') ? '' : 'none';
+    });
+    document.querySelectorAll('main .sec').forEach(function (s) {
+      if (s.id === 'info') { s.style.display = v ? 'none' : ''; return; }
+      s.style.display = s.querySelector('[data-q]:not([style*="none"])') ? '' : 'none';
+    });
+    document.getElementById('empty').style.display = any ? 'none' : 'block';
+  });
+
+  var now = new Date();
+  document.getElementById('today').textContent = now.toLocaleDateString('ja-JP', { month: 'long', day: 'numeric', weekday: 'short' });
+  document.getElementById('year').textContent = '© ' + now.getFullYear() + ' 恵那栗工房 良平堂';
+  document.getElementById('logout').addEventListener('click', function () { sessionStorage.removeItem('rh_auth'); location.href = 'login.html'; });
 })();
 </script>
 </body>
